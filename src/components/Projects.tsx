@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FaArrowRight } from 'react-icons/fa'
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
 import Image from 'next/image'
 
 interface Project {
@@ -13,6 +13,21 @@ interface Project {
 
 const projects: Project[] = [
 
+ {
+  title: 'Tibeb Cultural Music Band website and admin',
+  description: 'A responsive website for a traditional and contemporary Ethiopian music band, with a secure admin dashboard. The owner can update content, upload optimized photos and manage gallery and videos without code, and visitors can send messages that arrive by email.',
+  image: '/images/tibeb.png',
+  link: 'https://tibebculturalband.com/',
+  tech: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Tailwind CSS'],
+},
+
+{
+  title: 'Alefku Exam Studio',
+  description: 'Prepare smarter, not harder. Alefku is an Ethiopian exam preparation platform where students practice past papers for Grade 6, Grade 8, Grade 12 and university exit exams, with timed test mode, instant scoring and detailed explanations on every question. It also includes an installable mobile experience and an agent referral program.',
+  image: '/images/alefku.png',
+  link: 'https://alefku.eyabtech.com/',
+ tech: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Tailwind CSS'],
+},
   {
     title: 'takeover mobile web and app',
     description: 'Save money, save time, and connect with verified renters in your area. Takeover Mobile is a platform that connects landlords and tenants for hassle-free property rentals.',
@@ -49,7 +64,7 @@ const cardVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.2, duration: 0.6, ease: 'easeOut' },
+    transition: { delay: i * 0.08, duration: 0.55, ease: 'easeOut' },
   }),
 }
 
@@ -57,74 +72,98 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 bg-white dark:bg-gray-900 text-center"
+      className="bg-white px-6 py-24 text-gray-900 dark:bg-gray-900 dark:text-white md:px-12"
       aria-labelledby="projects-title"
     >
-      <h2
-        id="projects-title"
-        className="text-4xl font-bold mb-12 text-gray-900 dark:text-white"
-      >
-        Projects
-      </h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
-        {projects.map((project, idx) => (
-          <motion.div
-            key={project.title}
-            className="group relative p-6 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-md hover:shadow-xl transform hover:scale-[1.03] transition-all duration-300"
-            custom={idx}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={cardVariants}
-          >
-            <div className="relative w-full h-48 mb-4">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover rounded-md"
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 flex flex-col gap-5 border-b border-gray-200 pb-8 dark:border-gray-800 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
+              Selected work
+            </p>
+            <h2
+              id="projects-title"
+              className="text-4xl font-bold tracking-tight md:text-5xl"
+            >
+              Projects built for real users
+            </h2>
+          </div>
+          <p className="max-w-xl text-base leading-7 text-gray-600 dark:text-gray-300">
+            A selection of production platforms spanning education, property,
+            entertainment, and business management.
+          </p>
         </div>
 
-            <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 group-hover:underline underline-offset-4 decoration-blue-500 transition">
-              {project.title}
-            </h3>
-
-            <p className="text-gray-600 dark:text-gray-300 mb-4">
-              {project.description}
-            </p>
-
-            {/* Tech Stack */}
-            <div className="flex flex-wrap justify-center gap-2 mb-4">
-              {project.tech.map((item) => (
-                <span
-                  key={item}
-                  className="text-xs bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300 px-2 py-1 rounded-md"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            {/* View Work Button */}
-            <div className="flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {projects.map((project, idx) => (
+            <motion.article
+              key={project.title}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-800/60"
+              custom={idx}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={cardVariants}
+            >
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 text-sm font-medium flex items-center gap-2 hover:underline"
+                aria-label={`View ${project.title}`}
+                className="relative block aspect-[16/9] overflow-hidden bg-gray-200 dark:bg-gray-700"
               >
-                View Work{' '}
-                <FaArrowRight className="transform translate-x-0 group-hover:translate-x-1 transition-transform" />
+                <Image
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  fill
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-950/30 via-transparent to-transparent" />
+                <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 shadow-lg transition group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <FaArrowUpRightFromSquare className="h-4 w-4" />
+                </span>
               </a>
-            </div>
 
-            {/* Glow Border */}
-            <div className="absolute inset-0 rounded-xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 border-2 border-blue-400/30 blur-sm"></div>
-          </motion.div>
-        ))}
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                    Project {String(idx + 1).padStart(2, '0')}
+                  </p>
+                  <span className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
+                </div>
+
+                <h3 className="text-2xl font-semibold tracking-tight">
+                  {project.title}
+                </h3>
+                <p className="mt-3 leading-7 text-gray-600 dark:text-gray-300">
+                  {project.description}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                >
+                  View project
+                  <FaArrowUpRightFromSquare className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   )

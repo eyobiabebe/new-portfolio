@@ -2,40 +2,37 @@
 
 import { motion } from 'framer-motion'
 import { Mail, Phone } from 'lucide-react'
-import Image from 'next/image'  // Import Image here
 
 export default function About() {
-  const techStack = [
-    { name: 'React', icon: '/tech/react.svg' },
-    { name: 'Node.js', icon: '/tech/nodedotjs.svg' },
-    { name: 'MongoDB', icon: '/tech/mongodb.svg' },
-    { name: 'Express', icon: '/tech/express.svg' },
-    { name: 'Python', icon: '/tech/python.svg' },
-    { name: 'FastAPI', icon: '/tech/fastapi.svg' },
-    { name: 'Tailwind CSS', icon: '/tech/tailwindcss.svg' },
-    { name: 'Framer Motion', icon: '/tech/framer.svg' },
-  ]
-
-  const timeline = [
+  const technicalCore = [
     {
-      year: '2025 – Present',
-      title: 'web and app Developer',
-      desc: 'Working on freelance, building scalable web applications and user-friendly interfaces.',
+      label: 'Frontend',
+      items: 'Next.js (Primary), React Native, React, Angular, Vue',
     },
     {
-      year: '2025 – 2026',
-      title: 'built and deployed takeover mobile and modeling website',
-      desc: 'For Lease Takeover Mobile and Modeling website, I built and deployed a full-stack web application using the MERN stack, implementing features such as user authentication, real-time data updates, and responsive design for optimal user experience.',
+      label: 'Design Systems',
+      items: 'Figma',
     },
     {
-      year: '2023 – 2024',
-      title: 'Created a Online Bidding System',
-      desc: 'build and deployed an online bidding system using the MERN stack, implementing features such as real-time bidding, user authentication, and secure payment processing for a seamless auction experience.',
+      label: 'UI Frameworks',
+      items: 'Material UI, Ant Design, Tailwind',
     },
     {
-      year: '2019 – 2025',
-      title: 'Computer Science Graduate',
-      desc: 'Graduated with a strong focus on full-stack development and modern software engineering practices.',
+      label: 'Backend',
+      items: 'Express, Node.js, Python',
+    },
+    {
+      label: 'Database',
+      items: 'PostgreSQL, MongoDB, Supabase, Firebase',
+    },
+    {
+      label: 'Testing',
+      items:
+        'Postman, Vitest, Jest, React Testing Library, Cypress, Playwright, Storybook',
+    },
+    {
+      label: 'Infrastructure',
+      items: 'GCP, Kubernetes, and custom GitHub Actions automation',
     },
   ]
 
@@ -48,109 +45,110 @@ export default function About() {
       viewport={{ once: true }}
       transition={{ duration: 1 }}
     >
-      {/* Main Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        {/* Image */}
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          className="flex justify-center md:justify-end"
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-        >
-          <Image
-            src="/animedev.png"
-            alt="Eyob Abebe"
-            width={320}   // md:w-80 = 20rem = 320px
-            height={320}
-            className="rounded-3xl shadow-xl border-4 border-white dark:border-gray-800 object-cover"
-            priority
-          />
-        </motion.div>
-
-        {/* Text */}
-        <motion.div
-          className="text-center md:text-left"
           initial={{ x: 40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          <h2 className="text-4xl font-bold mb-4">About Me</h2>
-          <p className="text-lg mb-4">
-            Computer Science graduate with a strong background in full-stack development, specializing in the MERN , PERN stack , AI models and network systems. Passionate about building interactive web applications and delivering efficient, scalable solutions.
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
+            About Me
           </p>
-          <p className="text-lg mb-6">
-            Proficient in both frontend and backend technologies, with a keen eye for problem-solving and optimizing performance across all layers of the tech stack.
-          </p>
+          <h2 className="max-w-4xl text-4xl font-bold leading-tight md:text-5xl">
+            Building dependable digital products with modern JavaScript.
+          </h2>
 
-          {/* Contact info with icons */}
-          <p className="mb-3 flex items-center justify-center md:justify-start gap-2 text-lg">
-            <Mail className="w-5 h-5 text-blue-600" />
-            <a
-              href="mailto:eyobabebe721@gmail.com"
-              className="text-blue-600 hover:underline"
-            >
-              eyobabebe721@gmail.com
-            </a>
-          </p>
-          <p className="flex items-center justify-center md:justify-start gap-2 text-lg">
-            <Phone className="w-5 h-5 text-blue-600" />
-            <a
-              href="tel:+251948837169"
-              className="text-blue-600 hover:underline"
-            >
-              +251 948 83 71 69
-            </a>
+          <div className="mt-10 grid gap-10 border-t border-gray-300 pt-10 dark:border-gray-700 md:grid-cols-[1.15fr_0.85fr]">
+            <div className="space-y-5 text-lg leading-8 text-gray-700 dark:text-gray-300">
+              <p>
+                With 4+ years of experience, I specialize in the modern JavaScript
+                ecosystem and have been working mainly with TypeScript. I bridge
+                the gap between frontend fluidity and backend stability.
+              </p>
+              <p>
+                I am a detail-oriented developer who prioritizes clean code,
+                automated testing, and seamless deployment workflows. I thrive in
+                environments that value high-quality engineering and streamlined
+                DevOps.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                Founder · Eyabtech
+              </p>
+              <p className="leading-7 text-gray-700 dark:text-gray-300">
+                I&apos;m the founder of the Eyabtech companies. Through our
+                education platform, we help students pass their exams with
+                realistic, timed practice for Ethiopian Grade 6, Grade 8, and
+                Grade 12 national exams and university exit exams.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="mt-16"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+        >
+          <h3 className="text-2xl font-semibold">The Eyabtech platform</h3>
+          <p className="mt-4 max-w-4xl text-lg leading-8 text-gray-700 dark:text-gray-300">
+            The platform has thousands of past-paper questions across dozens of
+            departments, with instant scoring, clear feedback on mistakes, and
+            mobile-friendly sessions that fit around a student&apos;s day. Our goal
+            is to help students build the confidence and pacing skills to succeed
+            on exam day.
           </p>
         </motion.div>
-      </div>
 
-      {/* Tech Stack */}
-      <motion.div
-        className="mt-20 text-center"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-      >
-        <h3 className="text-2xl font-semibold mb-6">Tech Stack</h3>
-        <div className="flex flex-wrap justify-center gap-8">
-          {techStack.map((tech) => (
-            <motion.div
-              key={tech.name}
-              whileHover={{ scale: 1.1, rotate: 2 }}
-              className="flex flex-col items-center transition duration-300"
+        <motion.div
+          className="mt-16"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+        >
+          <h3 className="text-2xl font-semibold">Technical Core</h3>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {technicalCore.map((category) => (
+              <div
+                key={category.label}
+                className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+              >
+                <h4 className="font-semibold text-blue-600 dark:text-blue-400">
+                  {category.label}
+                </h4>
+                <p className="mt-2 leading-6 text-gray-700 dark:text-gray-300">
+                  {category.items}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <div className="mt-16 flex flex-col gap-4 border-t border-gray-300 pt-8 text-gray-700 dark:border-gray-700 dark:text-gray-300 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm uppercase tracking-[0.16em]">
+            Available for thoughtful engineering work
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
+            <a
+              href="mailto:eyobabebe721@gmail.com"
+              className="flex items-center gap-2 text-blue-600 hover:underline dark:text-blue-400"
             >
-              <Image
-                src={tech.icon}
-                alt={tech.name}
-                width={48}    // w-12 = 3rem = 48px
-                height={48}
-                className="mb-2"
-              />
-              <p className="text-sm">{tech.name}</p>
-            </motion.div>
-          ))}
+              <Mail className="h-5 w-5" />
+              eyobabebe721@gmail.com
+            </a>
+            <a
+              href="tel:+251948837169"
+              className="flex items-center gap-2 text-blue-600 hover:underline dark:text-blue-400"
+            >
+              <Phone className="h-5 w-5" />
+              +251 948 83 71 69
+            </a>
+          </div>
         </div>
-      </motion.div>
-
-      {/* Experience Timeline */}
-      <motion.div
-        className="mt-20 max-w-4xl mx-auto"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-      >
-        <h3 className="text-2xl font-semibold mb-8 text-center">My Journey</h3>
-        <ul className="relative border-l-4 border-blue-600 pl-6 space-y-10">
-          {timeline.map((item, index) => (
-            <li key={index} className="relative group">
-              <div className="absolute -left-[14px] top-1.5 w-4 h-4 bg-blue-600 rounded-full border-4 border-white dark:border-gray-900 group-hover:scale-125 transition" />
-              <h4 className="text-xl font-bold">{item.year}</h4>
-              <p className="text-blue-600 font-medium">{item.title}</p>
-              <p className="text-gray-700 dark:text-gray-300">{item.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
+      </div>
     </motion.section>
   )
 }
