@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { HiMenu, HiX } from 'react-icons/hi'
 
@@ -29,8 +30,15 @@ export default function Header() {
           className="group flex items-center gap-3"
           onClick={closeMenu}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-950 text-sm font-bold text-white transition group-hover:bg-blue-600 dark:bg-white dark:text-gray-950 dark:group-hover:bg-blue-500 dark:group-hover:text-white">
-            EA
+          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white transition group-hover:border-blue-300 dark:border-gray-700">
+            <Image
+              src="/images/EA-logo.jpeg"
+              alt="Eyob Abebe logo"
+              width={40}
+              height={40}
+              className="h-full w-full object-contain"
+              priority
+            />
           </span>
           <span className="flex flex-col">
             <span className="text-base font-bold tracking-tight text-gray-950 dark:text-white">

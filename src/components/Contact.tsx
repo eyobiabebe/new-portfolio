@@ -1,31 +1,52 @@
 'use client'
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import { Mail, Phone, Github, Linkedin } from 'lucide-react';
 import { FaTelegramPlane } from 'react-icons/fa';
 
 export default function Contact() {
-  const form = useRef<HTMLFormElement>(null);
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e: React.FormEvent) => {
+  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.current) return;
+    setIsSending(true);
+    setSuccessMessage('');
+    setErrorMessage('');
 
-    emailjs
-      .sendForm('service_v5pxk71', 'template_j0xc7ad', form.current, 'ZmQM0RFoXVdua6554')
-      .then(() => {
-        setSuccessMessage('✅ Your message has been sent!');
-        setErrorMessage('');
-        form.current?.reset();
-      })
-      .catch(() => {
-        setErrorMessage('❌ Failed to send. Please try again.');
-        setSuccessMessage('');
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
+        }),
       });
+
+      const result = (await response.json()) as { error?: string };
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to send your message.');
+      }
+
+      setSuccessMessage('Your message has been sent.');
+      form.reset();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : 'Unable to send your message. Please try again.',
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -38,15 +59,16 @@ export default function Contact() {
       transition={{ duration: 0.8 }}
     >
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-5xl font-bold mb-4 text-gray-800">Get In Touch</h2>
+        <h2 className="mb-4 text-4xl font-bold text-gray-800 sm:text-5xl">Get In Touch</h2>
         <p className="text-lg text-gray-600 mb-10">I&apos;d love to hear about your project or idea!</p>
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-6 mb-8 text-gray-700">
           <div className="flex items-center gap-2 text-gray-700">
             <Phone size={20} /> <span>+251 948 837 169</span>
           </div>
-          <div className="flex items-center gap-2 text-gray-700">
-            <Mail size={20} /> <span>eyobabebe721@gmail.com</span>
+          <div className="flex max-w-full items-center gap-2 text-gray-700">
+            <Mail size={20} className="shrink-0" />
+            <span className="break-all">eyobabebe721@gmail.com</span>
           </div>
         </div>
 
@@ -77,17 +99,17 @@ export default function Contact() {
           </a>
         </div>
 
-        <form ref={form} onSubmit={sendEmail} className="space-y-5">
+        <form onSubmit={sendEmail} className="space-y-5">
           <input
             type="text"
-            name="user_name"
+            name="name"
             placeholder="Your Name"
             className="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition duration-200"
             required
           />
           <input
             type="email"
-            name="user_email"
+            name="email"
             placeholder="Your Email"
             className="w-full p-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition duration-200"
             required
@@ -102,9 +124,10 @@ export default function Contact() {
           <motion.button
             type="submit"
             whileTap={{ scale: 0.95 }}
-            className="bg-blue-600 text-white px-8 py-3 rounded-xl shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all duration-300"
+            disabled={isSending}
+            className="bg-blue-600 text-white px-8 py-3 rounded-xl shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Send Message
+            {isSending ? 'Sending...' : 'Send Message'}
           </motion.button>
 
           {successMessage && <p className="text-green-600 mt-2">{successMessage}</p>}

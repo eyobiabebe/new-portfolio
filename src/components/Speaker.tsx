@@ -10,7 +10,7 @@ const Speaker = () => {
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-3xl font-bold text-gray-800 mb-8">Educators Speak</h2>
 
-        <div className="bg-white shadow-md rounded-lg p-6 md:p-8 text-left relative">
+        <div className="relative rounded-lg bg-white p-6 text-left shadow-md md:p-8">
           {/* 5 Fully Colored Stars */}
           <div className="flex items-center mb-6 justify-center md:justify-start">
             {[...Array(5)].map((_, i) => (
@@ -31,18 +31,18 @@ const Speaker = () => {
             he consistently strives to make a positive impact and contribute meaningfully to the tech community.&rdquo;
           </p>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 pr-14 sm:pr-16">
             {/* Profile Placeholder */}
             <div className="w-14 h-14 bg-gray-300 rounded-full flex items-center justify-center text-white font-bold text-lg">
               M
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-gray-900 font-semibold">Mr. Moges Tsegaw</p>
               <p className="text-sm text-gray-600">Head, Computer Science Department</p>
               <a
                 href="mailto:moges.tsegaw@dtu.edu.et"
-                className="text-blue-600 hover:underline text-sm"
+                className="block break-all text-sm text-blue-600 hover:underline"
               >
                 moges.tsegaw@dtu.edu.et
               </a>
@@ -50,7 +50,7 @@ const Speaker = () => {
           </div>
 
           {/* University Logo */}
-          <div className="absolute bottom-4 right-4">
+          <div className="absolute bottom-6 right-6">
             <Image
               src="/images/Logo.jpeg"
               alt="DTU University Logo"

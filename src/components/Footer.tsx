@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import { FaGithub, FaLinkedin, FaTelegramPlane } from 'react-icons/fa'
 
 export default function Footer() {
@@ -7,9 +8,20 @@ export default function Footer() {
   return (
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 py-6">
       <div className="max-w-5xl mx-auto px-4 flex flex-col items-center justify-between space-y-4 sm:flex-row sm:space-y-0">
-        <p className="text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">
-          © {currentYear} <strong>Eyob Abebe</strong>. All rights reserved.
-        </p>
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700">
+            <Image
+              src="/images/EA-logo.jpeg"
+              alt="Eyob Abebe logo"
+              width={36}
+              height={36}
+              className="h-full w-full object-contain"
+            />
+          </span>
+          <p className="text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">
+            © {currentYear} <strong>Eyob Abebe</strong>. All rights reserved.
+          </p>
+        </div>
 
         <div className="flex space-x-4">
           <a

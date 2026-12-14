@@ -8,6 +8,14 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'Eyobi portfolio',
   description: 'My personal portfolio website',
+  icons: {
+    icon: [
+      {
+        url: '/images/EA-logo.jpeg',
+        type: 'image/jpeg',
+      },
+    ],
+  },
 }
 
 export default function RootLayout({

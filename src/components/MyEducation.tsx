@@ -44,18 +44,19 @@ export default function MyEducation() {
   return (
     <section
       id="education"
-      className="py-20 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white max-w-5xl mx-auto px-4"
+      className="bg-gray-50 px-6 py-20 text-gray-900 dark:bg-gray-900 dark:text-white md:px-12"
       aria-labelledby="education-title"
     >
-      <h2
-        id="education-title"
-        className="text-4xl font-extrabold text-center mb-14 relative inline-block"
-      >
-        🎓 My Education
-      </h2>
+      <div className="mx-auto max-w-5xl">
+        <h2
+          id="education-title"
+          className="mb-14 text-center text-4xl font-extrabold"
+        >
+          🎓 My Education
+        </h2>
 
-      <div className="space-y-10">
-        {educationData.map((edu, idx) => (
+        <div className="space-y-10">
+          {educationData.map((edu, idx) => (
           <motion.article
             key={edu.institution + edu.degree}
             className="relative group bg-white dark:bg-gray-800 p-6 rounded-2xl border-l-4 border-blue-500 shadow-lg hover:shadow-2xl transition-all hover:scale-[1.02]"
@@ -73,7 +74,7 @@ export default function MyEducation() {
               <h3 className="text-2xl font-bold group-hover:underline underline-offset-4 decoration-blue-400">
                 {edu.degree} in {edu.fieldOfStudy}
               </h3>
-              <p className="flex items-center text-sm text-gray-600 dark:text-gray-400 mt-1">
+              <p className="mt-1 flex flex-wrap items-center text-sm text-gray-600 dark:text-gray-400">
                 <FaMapMarkerAlt className="mr-2 text-blue-500" />
                 {edu.institution} &nbsp;|&nbsp;
                 <FaCalendarAlt className="ml-4 mr-2 text-blue-500" />
@@ -103,7 +104,8 @@ export default function MyEducation() {
               </div>
             )}
           </motion.article>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
